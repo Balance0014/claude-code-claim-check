@@ -104,7 +104,9 @@ Claude Code 会说「做完了」或「修好了」，其实这一改它并没�
 }
 ```
 
-**Codex 和其他 agent**：`npx skills add Balance0014/claude-code-claim-check` 装的是技能版，规则相同，外加一份「修好了」要满足哪几条的清单。AI 会读，但没有任何机制强制它照做。这一版没有给 Codex 做钩子。
+**Codex**：`npx skills add Balance0014/claude-code-claim-check -g -a codex -y` 会把技能版装进 `~/.agents/skills`，也就是 [Codex 找技能的位置](https://developers.openai.com/codex/skills)。规则相同，外加一份「修好了」要满足哪几条的清单。Codex 会读，但没有任何机制强制它照做。这一版没有给 Codex 做钩子。
+
+**其他 agent**：`npx skills add Balance0014/claude-code-claim-check` 装的是同一个技能。
 
 ## 看看你自己的数字
 

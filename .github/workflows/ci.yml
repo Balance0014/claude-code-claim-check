@@ -59,3 +59,11 @@ jobs:
           npx --yes skills@1.7.2 add "$url" --list
           npx --yes skills@1.7.2 add "$url" --agent claude-code --yes
           find -L . -path '*claim-check/SKILL.md' | grep .
+      - name: npx skills add for Codex, the way the README says
+        env:
+          DO_NOT_TRACK: "1"
+          DISABLE_TELEMETRY: "1"
+        run: |
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          npx --yes skills@1.7.2 add "$url" -g -a codex -y
+          head -3 "$HOME/.agents/skills/claim-check/SKILL.md" | grep -q '^name: claim-check$'
