@@ -105,7 +105,9 @@ Then run `/reload-plugins` if Claude Code asks, or start a new session.
 }
 ```
 
-**Codex and other agents:** `npx skills add Balance0014/claude-code-claim-check` installs the rules as a skill, plus a checklist for what "fixed" means. The agent reads them, but nothing makes it follow them. There's no hook version for Codex in this release.
+**Codex:** `npx skills add Balance0014/claude-code-claim-check -g -a codex -y` installs the rules as a skill, plus a checklist for what "fixed" means, in `~/.agents/skills`, where [Codex looks for skills](https://developers.openai.com/codex/skills). Codex reads them, but nothing makes it follow them. There's no hook version for Codex in this release.
+
+**Other agents:** `npx skills add Balance0014/claude-code-claim-check` installs the same skill.
 
 ## See your own number
 
@@ -173,7 +175,7 @@ No. It catches two kinds of unproven claim: finished work with nothing run after
 Yes. Install it as a Claude Code plugin, or add `claim_check.py` as a Stop hook in `~/.claude/settings.json`. It needs Python 3.9+ and has no dependencies.
 
 **Can I use it with Codex or other agents?**  
-`npx skills add Balance0014/claude-code-claim-check` installs the rules as a skill, plus a checklist for what "fixed" means. The agent reads them, but nothing makes it follow them. There's no hook version for Codex in this release.
+Yes, as a skill: `npx skills add Balance0014/claude-code-claim-check -g -a codex -y` installs it where Codex looks for skills, and `npx skills add Balance0014/claude-code-claim-check` covers other agents. You get the rules plus a checklist for what "fixed" means. The agent reads them, but nothing makes it follow them. There's no hook version for Codex in this release.
 
 **Will it get the agent stuck in a loop?**  
 No. It never blocks twice in a row, and if the hook itself crashes, it lets the turn end.
